@@ -1,0 +1,97 @@
+{
+  "id": "jwt_auth",
+  "title": "JWT Stateless Authentication",
+  "domain": "Web Security",
+  "difficulty": "Foundational",
+  "summary_notes": "Traditional session authentication stores session state in a server database or Redis, creating lookup overhead across distributed microservices. A JSON Web Token (JWT) shifts authentication state to the client inside a compact signed string with three dot-separated parts: Header (algorithm and type), Payload (claims like sub and exp), and Signature. Crucially, the Header and Payload are Base64URL-encoded rather than encrypted, meaning anyone holding the token can read its claims—so secrets and passwords must never be placed in a JWT payload. To stop tampering, the server computes a cryptographic signature (HMAC-SHA256 or RS256) over the encoded header and payload using its secret or private key. On subsequent requests, any API server verifies the signature and expiration claim statelessly without hitting a central session store. However, because tokens remain valid until expiry, instant revocation requires short TTLs paired with rotatable refresh tokens or a deny-list.",
+  "nodes": [
+    {
+      "id": "session_limit",
+      "label": "Stateful Session Bottleneck",
+      "short_desc": "Central session stores add lookup overhead across distributed services.",
+      "keywords": ["session", "stateful", "redis", "database", "lookup", "microservices", "central", "scale"],
+      "level": 0,
+      "drill_prompt": "Why do stateless tokens appeal to distributed microservice architectures?"
+    },
+    {
+      "id": "jwt_parts",
+      "label": "Three-Part Structure",
+      "short_desc": "Dot-separated Header (alg/typ), Payload (claims), and Signature.",
+      "keywords": ["header", "payload", "signature", "three", "claims", "exp", "sub", "dot"],
+      "level": 1,
+      "drill_prompt": "Name the three segments of a JWT and one field inside Header and Payload."
+    },
+    {
+      "id": "base64_not_enc",
+      "label": "Base64URL != Encryption",
+      "short_desc": "Anyone can decode the header and payload; never put secrets inside.",
+      "keywords": ["base64", "encoded", "encrypted", "readable", "secrets", "password", "decode", "plain"],
+      "level": 2,
+      "drill_prompt": "Explain why putting a password or SSN inside a signed JWT is dangerous."
+    },
+    {
+      "id": "crypto_sig",
+      "label": "Cryptographic Signature",
+      "short_desc": "HMAC or RSA signature binds header + payload to server key to prevent tampering.",
+      "keywords": ["sign", "signed", "signature", "hmac", "rs256", "private key", "secret", "tamper", "tampering"],
+      "level": 2,
+      "drill_prompt": "What happens if an attacker changes role='user' to role='admin' in the payload?"
+    },
+    {
+      "id": "stateless_verify",
+      "label": "Stateless Verification",
+      "short_desc": "Any server checks signature + exp locally without querying a session DB.",
+      "keywords": ["verify", "stateless", "expiration", "exp", "without", "database", "public key"],
+      "level": 3,
+      "drill_prompt": "Walk through how Service B trusts a JWT minted by Auth Service A using RS256."
+    },
+    {
+      "id": "revocation_tradeoff",
+      "label": "Revocation & Refresh Tokens",
+      "short_desc": "Stolen JWTs stay valid until exp; pair short TTL access tokens with revocable refresh tokens.",
+      "keywords": ["revoke", "revocation", "logout", "ttl", "short", "refresh", "deny", "blacklist", "expire"],
+      "level": 4,
+      "drill_prompt": "How do you log out a compromised user immediately if JWTs are stateless?"
+    }
+  ],
+  "edges": [
+    {
+      "source": "session_limit",
+      "target": "jwt_parts",
+      "mechanism_label": "carry claims inside client token",
+      "mechanism_keywords": ["header", "payload", "claims", "token", "client", "three"]
+    },
+    {
+      "source": "jwt_parts",
+      "target": "base64_not_enc",
+      "mechanism_label": "encoding is publicly readable",
+      "mechanism_keywords": ["base64", "encoded", "decode", "not encrypted", "readable", "secret"]
+    },
+    {
+      "source": "jwt_parts",
+      "target": "crypto_sig",
+      "mechanism_label": "sign header+payload with key",
+      "mechanism_keywords": ["signature", "hmac", "rs256", "secret", "private", "tamper"]
+    },
+    {
+      "source": "crypto_sig",
+      "target": "stateless_verify",
+      "mechanism_label": "verify signature & exp locally",
+      "mechanism_keywords": ["verify", "stateless", "signature", "exp", "without", "public key"]
+    },
+    {
+      "source": "stateless_verify",
+      "target": "revocation_tradeoff",
+      "mechanism_label": "no central kill switch → short TTL",
+      "mechanism_keywords": ["revoke", "short", "ttl", "refresh", "logout", "deny", "expire"]
+    }
+  ],
+  "transfer_quiz": [
+    {"id": "q1", "question": "If someone intercepts a standard JWS JWT, can they read the user's email inside the payload?", "answer_hint": "Yes, Base64URL encoding is not encryption."},
+    {"id": "q2", "question": "Why is RS256 preferred over HS256 when 10 microservices verify tokens?", "answer_hint": "Only the auth server holds the private key; services verify with the public key."},
+    {"id": "q3", "question": "What happens if an attacker sets alg='none' and the server doesn't enforce an allow-list?", "answer_hint": "Signature verification may be bypassed, allowing forged claims."},
+    {"id": "q4", "question": "Why can't you instantly invalidate a 24-hour stateless JWT on logout?", "answer_hint": "Verifiers don't consult a central session store; it stays valid until exp unless using a deny-list."},
+    {"id": "q5", "question": "How do short access TTLs + refresh tokens solve revocation?", "answer_hint": "Access token expires quickly while refresh token rotation is checked/revoked server-side."},
+    {"id": "q6", "question": "What happens when the server verifies a tampered payload against its original signature?", "answer_hint": "The recomputed hash/signature mismatches and the request is rejected (401)."}
+  ]
+}

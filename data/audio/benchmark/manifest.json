@@ -1,0 +1,548 @@
+[
+  {
+    "clip_id": "BM01",
+    "topic_id": "bplus_trees",
+    "variant": "fluent",
+    "category": "fluent",
+    "filename": "BM01_bplus_trees_fluent.wav",
+    "voice": "en-US-GuyNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "fluent_covered",
+      "balanced_height": "fluent_covered",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_covered",
+      "range_scan": "fluent_covered",
+      "split_promote": "fluent_covered"
+    },
+    "notes": "Complete fluent explanation covering all 7 B+ tree concepts and causal bridges.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM02",
+    "topic_id": "bplus_trees",
+    "variant": "stumble_mid",
+    "category": "acoustic_stumble",
+    "filename": "BM02_bplus_trees_stumble_mid.wav",
+    "voice": "en-US-AriaNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "acoustic_stumble",
+      "balanced_height": "fluent_covered",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_covered",
+      "range_scan": "fluent_covered",
+      "split_promote": "fluent_covered"
+    },
+    "notes": "1.55s mid-clause pause + filler + 0.72x slowdown injected on internal_keys.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM03",
+    "topic_id": "bplus_trees",
+    "variant": "stumble_late",
+    "category": "acoustic_stumble",
+    "filename": "BM03_bplus_trees_stumble_late.wav",
+    "voice": "en-IN-PrabhatNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "fluent_covered",
+      "balanced_height": "fluent_covered",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_covered",
+      "range_scan": "fluent_covered",
+      "split_promote": "acoustic_stumble"
+    },
+    "notes": "1.65s mid-clause stall + slowdown on split_promote.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM04",
+    "topic_id": "bplus_trees",
+    "variant": "skip_interior",
+    "category": "fluent_skip",
+    "filename": "BM04_bplus_trees_skip_interior.wav",
+    "voice": "en-IN-NeerjaNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "fluent_covered",
+      "balanced_height": "fluent_covered",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_skip",
+      "range_scan": "fluent_skip",
+      "split_promote": "fluent_covered"
+    },
+    "notes": "Fluent jump skipping linked_leaves between leaf_records and range_scan.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM05",
+    "topic_id": "bplus_trees",
+    "variant": "skip_bridge",
+    "category": "fluent_skip",
+    "filename": "BM05_bplus_trees_skip_bridge.wav",
+    "voice": "en-GB-RyanNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "fluent_skip",
+      "balanced_height": "fluent_covered",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_covered",
+      "range_scan": "fluent_covered",
+      "split_promote": "fluent_covered"
+    },
+    "notes": "Mentions internal_keys smoothly without separator/fanout bridge mechanism.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM06",
+    "topic_id": "bplus_trees",
+    "variant": "mixed",
+    "category": "mixed",
+    "filename": "BM06_bplus_trees_mixed.wav",
+    "voice": "en-GB-SoniaNeural",
+    "ground_truth_nodes": {
+      "disk_pages": "fluent_covered",
+      "internal_keys": "fluent_covered",
+      "balanced_height": "acoustic_stumble",
+      "leaf_records": "fluent_covered",
+      "linked_leaves": "fluent_skip",
+      "range_scan": "fluent_skip",
+      "split_promote": "fluent_covered"
+    },
+    "notes": "Stumble on balanced_height plus fluent skip of linked_leaves.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM07",
+    "topic_id": "tcp_congestion",
+    "variant": "fluent",
+    "category": "fluent",
+    "filename": "BM07_tcp_congestion_fluent.wav",
+    "voice": "en-US-GuyNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "fluent_covered",
+      "ssthresh_ca": "fluent_covered",
+      "fast_recovery": "fluent_covered",
+      "rto_reset": "fluent_covered"
+    },
+    "notes": "Fluent complete explanation of all 6 TCP congestion control nodes.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM08",
+    "topic_id": "tcp_congestion",
+    "variant": "stumble_mid",
+    "category": "acoustic_stumble",
+    "filename": "BM08_tcp_congestion_stumble_mid.wav",
+    "voice": "en-US-AriaNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "acoustic_stumble",
+      "ssthresh_ca": "fluent_covered",
+      "fast_recovery": "fluent_covered",
+      "rto_reset": "fluent_covered"
+    },
+    "notes": "1.60s mid-clause pause + filler + slowdown on slow_start.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM09",
+    "topic_id": "tcp_congestion",
+    "variant": "stumble_late",
+    "category": "acoustic_stumble",
+    "filename": "BM09_tcp_congestion_stumble_late.wav",
+    "voice": "en-IN-PrabhatNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "fluent_covered",
+      "ssthresh_ca": "fluent_covered",
+      "fast_recovery": "fluent_covered",
+      "rto_reset": "acoustic_stumble"
+    },
+    "notes": "1.55s mid-clause pause + slowdown on rto_reset.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM10",
+    "topic_id": "tcp_congestion",
+    "variant": "skip_interior",
+    "category": "fluent_skip",
+    "filename": "BM10_tcp_congestion_skip_interior.wav",
+    "voice": "en-IN-NeerjaNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "fluent_skip",
+      "ssthresh_ca": "fluent_covered",
+      "fast_recovery": "fluent_covered",
+      "rto_reset": "fluent_covered"
+    },
+    "notes": "Smoothly skips Slow Start exponential phase between cwnd_rwnd and ssthresh_ca.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM11",
+    "topic_id": "tcp_congestion",
+    "variant": "skip_bridge",
+    "category": "fluent_skip",
+    "filename": "BM11_tcp_congestion_skip_bridge.wav",
+    "voice": "en-GB-RyanNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "fluent_covered",
+      "ssthresh_ca": "fluent_covered",
+      "fast_recovery": "fluent_skip",
+      "rto_reset": "fluent_covered"
+    },
+    "notes": "Names Fast Recovery smoothly without mentioning 3 duplicate ACKs or halving CWND.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM12",
+    "topic_id": "tcp_congestion",
+    "variant": "mixed",
+    "category": "mixed",
+    "filename": "BM12_tcp_congestion_mixed.wav",
+    "voice": "en-GB-SoniaNeural",
+    "ground_truth_nodes": {
+      "router_queue": "fluent_covered",
+      "cwnd_rwnd": "fluent_covered",
+      "slow_start": "fluent_covered",
+      "ssthresh_ca": "acoustic_stumble",
+      "fast_recovery": "fluent_skip",
+      "rto_reset": "fluent_covered"
+    },
+    "notes": "Acoustic stumble on ssthresh_ca plus fluent skip of fast_recovery.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM13",
+    "topic_id": "backpropagation",
+    "variant": "fluent",
+    "category": "fluent",
+    "filename": "BM13_backpropagation_fluent.wav",
+    "voice": "en-US-GuyNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "fluent_covered",
+      "gradient_reuse": "fluent_covered",
+      "param_update": "fluent_covered",
+      "vanishing_grad": "fluent_covered"
+    },
+    "notes": "Fluent complete backpropagation explanation.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM14",
+    "topic_id": "backpropagation",
+    "variant": "stumble_mid",
+    "category": "acoustic_stumble",
+    "filename": "BM14_backpropagation_stumble_mid.wav",
+    "voice": "en-US-AriaNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "acoustic_stumble",
+      "gradient_reuse": "fluent_covered",
+      "param_update": "fluent_covered",
+      "vanishing_grad": "fluent_covered"
+    },
+    "notes": "1.6s mid-clause pause + filler + slowdown on chain_rule.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM15",
+    "topic_id": "backpropagation",
+    "variant": "stumble_late",
+    "category": "acoustic_stumble",
+    "filename": "BM15_backpropagation_stumble_late.wav",
+    "voice": "en-IN-PrabhatNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "fluent_covered",
+      "gradient_reuse": "fluent_covered",
+      "param_update": "acoustic_stumble",
+      "vanishing_grad": "fluent_covered"
+    },
+    "notes": "1.55s stall + slowdown on param_update.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM16",
+    "topic_id": "backpropagation",
+    "variant": "skip_interior",
+    "category": "fluent_skip",
+    "filename": "BM16_backpropagation_skip_interior.wav",
+    "voice": "en-IN-NeerjaNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "fluent_covered",
+      "gradient_reuse": "fluent_skip",
+      "param_update": "fluent_covered",
+      "vanishing_grad": "fluent_covered"
+    },
+    "notes": "Smoothly skips gradient_reuse.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM17",
+    "topic_id": "backpropagation",
+    "variant": "skip_bridge",
+    "category": "fluent_skip",
+    "filename": "BM17_backpropagation_skip_bridge.wav",
+    "voice": "en-GB-RyanNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "fluent_covered",
+      "gradient_reuse": "fluent_covered",
+      "param_update": "fluent_skip",
+      "vanishing_grad": "fluent_covered"
+    },
+    "notes": "Smoothly skips learning-rate/opposite-gradient bridge mechanism into param_update.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM18",
+    "topic_id": "backpropagation",
+    "variant": "mixed",
+    "category": "mixed",
+    "filename": "BM18_backpropagation_mixed.wav",
+    "voice": "en-GB-SoniaNeural",
+    "ground_truth_nodes": {
+      "forward_pass": "fluent_covered",
+      "loss_scalar": "fluent_covered",
+      "chain_rule": "fluent_covered",
+      "gradient_reuse": "fluent_skip",
+      "param_update": "fluent_covered",
+      "vanishing_grad": "acoustic_stumble"
+    },
+    "notes": "Skips gradient_reuse and stumbles on vanishing_grad.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM19",
+    "topic_id": "os_deadlocks",
+    "variant": "fluent",
+    "category": "fluent",
+    "filename": "BM19_os_deadlocks_fluent.wav",
+    "voice": "en-US-GuyNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "fluent_covered",
+      "hold_and_wait": "fluent_covered",
+      "circular_wait": "fluent_covered",
+      "break_one": "fluent_covered",
+      "avoid_detect": "fluent_covered"
+    },
+    "notes": "Fluent complete explanation of OS deadlocks.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM20",
+    "topic_id": "os_deadlocks",
+    "variant": "stumble_mid",
+    "category": "acoustic_stumble",
+    "filename": "BM20_os_deadlocks_stumble_mid.wav",
+    "voice": "en-US-AriaNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "fluent_covered",
+      "hold_and_wait": "fluent_covered",
+      "circular_wait": "acoustic_stumble",
+      "break_one": "fluent_covered",
+      "avoid_detect": "fluent_covered"
+    },
+    "notes": "1.55s stall + filler on circular_wait.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM21",
+    "topic_id": "os_deadlocks",
+    "variant": "stumble_late",
+    "category": "acoustic_stumble",
+    "filename": "BM21_os_deadlocks_stumble_late.wav",
+    "voice": "en-IN-PrabhatNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "fluent_covered",
+      "hold_and_wait": "fluent_covered",
+      "circular_wait": "fluent_covered",
+      "break_one": "fluent_covered",
+      "avoid_detect": "acoustic_stumble"
+    },
+    "notes": "1.6s stall + slowdown on avoid_detect.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM22",
+    "topic_id": "os_deadlocks",
+    "variant": "skip_interior",
+    "category": "fluent_skip",
+    "filename": "BM22_os_deadlocks_skip_interior.wav",
+    "voice": "en-IN-NeerjaNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "fluent_covered",
+      "hold_and_wait": "fluent_skip",
+      "circular_wait": "fluent_covered",
+      "break_one": "fluent_covered",
+      "avoid_detect": "fluent_covered"
+    },
+    "notes": "Fluent skip omitting hold_and_wait.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM23",
+    "topic_id": "os_deadlocks",
+    "variant": "skip_bridge",
+    "category": "fluent_skip",
+    "filename": "BM23_os_deadlocks_skip_bridge.wav",
+    "voice": "en-GB-RyanNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "fluent_covered",
+      "hold_and_wait": "fluent_covered",
+      "circular_wait": "fluent_covered",
+      "break_one": "fluent_skip",
+      "avoid_detect": "fluent_covered"
+    },
+    "notes": "Mentions prevention without global lock ordering mechanism.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM24",
+    "topic_id": "os_deadlocks",
+    "variant": "mixed",
+    "category": "mixed",
+    "filename": "BM24_os_deadlocks_mixed.wav",
+    "voice": "en-GB-SoniaNeural",
+    "ground_truth_nodes": {
+      "blocked_forever": "fluent_covered",
+      "mutual_exclusion": "acoustic_stumble",
+      "hold_and_wait": "fluent_skip",
+      "circular_wait": "fluent_covered",
+      "break_one": "fluent_covered",
+      "avoid_detect": "fluent_covered"
+    },
+    "notes": "Stumbles on mutual_exclusion and skips hold_and_wait.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM25",
+    "topic_id": "jwt_auth",
+    "variant": "fluent",
+    "category": "fluent",
+    "filename": "BM25_jwt_auth_fluent.wav",
+    "voice": "en-US-GuyNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "fluent_covered",
+      "crypto_sig": "fluent_covered",
+      "stateless_verify": "fluent_covered",
+      "revocation_tradeoff": "fluent_covered"
+    },
+    "notes": "Fluent complete explanation of JWT auth.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM26",
+    "topic_id": "jwt_auth",
+    "variant": "stumble_mid",
+    "category": "acoustic_stumble",
+    "filename": "BM26_jwt_auth_stumble_mid.wav",
+    "voice": "en-US-AriaNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "fluent_covered",
+      "crypto_sig": "acoustic_stumble",
+      "stateless_verify": "fluent_covered",
+      "revocation_tradeoff": "fluent_covered"
+    },
+    "notes": "1.6s stall + filler on crypto_sig.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM27",
+    "topic_id": "jwt_auth",
+    "variant": "stumble_late",
+    "category": "acoustic_stumble",
+    "filename": "BM27_jwt_auth_stumble_late.wav",
+    "voice": "en-IN-PrabhatNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "fluent_covered",
+      "crypto_sig": "fluent_covered",
+      "stateless_verify": "fluent_covered",
+      "revocation_tradeoff": "acoustic_stumble"
+    },
+    "notes": "1.55s stall + slowdown on revocation_tradeoff.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM28",
+    "topic_id": "jwt_auth",
+    "variant": "skip_interior",
+    "category": "fluent_skip",
+    "filename": "BM28_jwt_auth_skip_interior.wav",
+    "voice": "en-IN-NeerjaNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "fluent_skip",
+      "crypto_sig": "fluent_covered",
+      "stateless_verify": "fluent_covered",
+      "revocation_tradeoff": "fluent_covered"
+    },
+    "notes": "Fluent skip omitting base64_not_enc warning.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM29",
+    "topic_id": "jwt_auth",
+    "variant": "skip_bridge",
+    "category": "fluent_skip",
+    "filename": "BM29_jwt_auth_skip_bridge.wav",
+    "voice": "en-GB-RyanNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "fluent_covered",
+      "crypto_sig": "fluent_covered",
+      "stateless_verify": "fluent_skip",
+      "revocation_tradeoff": "fluent_covered"
+    },
+    "notes": "Smoothly skips stateless signature+exp verification mechanism.",
+    "is_synthetic": true
+  },
+  {
+    "clip_id": "BM30",
+    "topic_id": "jwt_auth",
+    "variant": "mixed",
+    "category": "mixed",
+    "filename": "BM30_jwt_auth_mixed.wav",
+    "voice": "en-GB-SoniaNeural",
+    "ground_truth_nodes": {
+      "session_limit": "fluent_covered",
+      "jwt_parts": "fluent_covered",
+      "base64_not_enc": "acoustic_stumble",
+      "crypto_sig": "fluent_skip",
+      "stateless_verify": "fluent_covered",
+      "revocation_tradeoff": "fluent_covered"
+    },
+    "notes": "Stumbles on base64_not_enc and smoothly skips crypto_sig.",
+    "is_synthetic": true
+  }
+]

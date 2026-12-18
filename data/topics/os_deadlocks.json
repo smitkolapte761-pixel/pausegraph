@@ -1,0 +1,97 @@
+{
+  "id": "os_deadlocks",
+  "title": "Operating System Deadlocks",
+  "domain": "Operating Systems",
+  "difficulty": "Foundational",
+  "summary_notes": "A deadlock happens when two or more processes block forever because each holds a resource the other needs to continue. All four Coffman conditions must hold simultaneously for deadlock to occur: Mutual Exclusion ensures a resource cannot be shared, Hold and Wait allows a process to keep held locks while requesting new ones, No Preemption forbids the OS from forcibly stripping resources, and Circular Wait forms a closed cycle in the wait-for graph. Because all four are necessary, breaking even one single condition prevents deadlock entirely. For example, enforcing a global lock ordering eliminates Circular Wait, while requesting all locks atomically upfront breaks Hold and Wait. When prevention is too rigid, operating systems either run the Banker's Algorithm for deadlock avoidance using max-need declarations or periodically detect cycles in the wait-for graph and abort or roll back a victim process.",
+  "nodes": [
+    {
+      "id": "blocked_forever",
+      "label": "Mutual Blocking State",
+      "short_desc": "Processes stall indefinitely waiting on resources held by one another.",
+      "keywords": ["deadlock", "block", "blocked", "forever", "stuck", "wait", "resource", "lock"],
+      "level": 0,
+      "drill_prompt": "Give a 2-process, 2-lock timeline showing how permanent blocking arises."
+    },
+    {
+      "id": "mutual_exclusion",
+      "label": "Mutual Exclusion & No Preemption",
+      "short_desc": "Resources are non-shareable and cannot be forcibly reclaimed mid-use.",
+      "keywords": ["mutual exclusion", "exclusive", "non-shareable", "preemption", "no preemption", "forcibly", "take away"],
+      "level": 1,
+      "drill_prompt": "State why printers/mutexes satisfy mutual exclusion and no preemption."
+    },
+    {
+      "id": "hold_and_wait",
+      "label": "Hold and Wait",
+      "short_desc": "A process keeps at least one lock while requesting another held lock.",
+      "keywords": ["hold", "hold and wait", "keep", "keeping", "while requesting", "already holding"],
+      "level": 1,
+      "drill_prompt": "How can requesting all locks atomically break Hold and Wait?"
+    },
+    {
+      "id": "circular_wait",
+      "label": "Circular Wait Cycle",
+      "short_desc": "P1 waits on P2 which waits on P1, forming a closed cycle in the wait-for graph.",
+      "keywords": ["circular", "cycle", "closed", "loop", "wait-for", "graph", "ring"],
+      "level": 2,
+      "drill_prompt": "Explain how a wait-for graph cycle detects deadlock."
+    },
+    {
+      "id": "break_one",
+      "label": "Lock Ordering (Break One)",
+      "short_desc": "Breaking any single Coffman condition—e.g. global lock ordering—prevents deadlock.",
+      "keywords": ["break", "one condition", "ordering", "global order", "hierarchy", "prevent", "prevention"],
+      "level": 3,
+      "drill_prompt": "Prove in two sentences why acquiring locks in strictly increasing ID prevents cycles."
+    },
+    {
+      "id": "avoid_detect",
+      "label": "Avoidance vs Detection",
+      "short_desc": "Banker's Algorithm avoids unsafe states; cycle detection aborts/rolls back a victim.",
+      "keywords": ["banker", "avoidance", "unsafe", "detect", "detection", "abort", "rollback", "victim", "recover"],
+      "level": 4,
+      "drill_prompt": "Contrast deadlock avoidance (Banker's) with deadlock detection and recovery."
+    }
+  ],
+  "edges": [
+    {
+      "source": "blocked_forever",
+      "target": "mutual_exclusion",
+      "mechanism_label": "non-shareable lock ownership",
+      "mechanism_keywords": ["mutual", "exclusive", "preemption", "cannot", "forcibly"]
+    },
+    {
+      "source": "blocked_forever",
+      "target": "hold_and_wait",
+      "mechanism_label": "retain lock while requesting next",
+      "mechanism_keywords": ["hold", "wait", "while", "requesting", "already"]
+    },
+    {
+      "source": "hold_and_wait",
+      "target": "circular_wait",
+      "mechanism_label": "dependencies close into cycle",
+      "mechanism_keywords": ["cycle", "circular", "closed", "graph", "loop"]
+    },
+    {
+      "source": "circular_wait",
+      "target": "break_one",
+      "mechanism_label": "enforce global lock order",
+      "mechanism_keywords": ["order", "ordering", "break", "one", "hierarchy", "prevent"]
+    },
+    {
+      "source": "circular_wait",
+      "target": "avoid_detect",
+      "mechanism_label": "check safe state or kill victim",
+      "mechanism_keywords": ["banker", "safe", "detect", "cycle", "abort", "victim", "rollback"]
+    }
+  ],
+  "transfer_quiz": [
+    {"id": "q1", "question": "If a system has Mutual Exclusion, Hold-and-Wait, and No Preemption but NO Circular Wait, can it deadlock?", "answer_hint": "No; all four Coffman conditions are required simultaneously."},
+    {"id": "q2", "question": "Why is Banker's Algorithm rarely used in general-purpose OS kernels?", "answer_hint": "Processes rarely know their maximum future resource claims in advance."},
+    {"id": "q3", "question": "How does enforcing Lock A before Lock B across all threads eliminate deadlocks?", "answer_hint": "It prevents any closed cycle in the lock dependency graph."},
+    {"id": "q4", "question": "What downside comes from requiring processes to request all resources upfront?", "answer_hint": "Low resource utilization and possible starvation."},
+    {"id": "q5", "question": "How is starvation different from deadlock?", "answer_hint": "Deadlocked processes cannot progress; starved ones are runnable but indefinitely postponed."},
+    {"id": "q6", "question": "When deadlock detection finds a cycle, what factor picks the victim process?", "answer_hint": "Lowest rollback cost, priority, runtime, or held resources."}
+  ]
+}

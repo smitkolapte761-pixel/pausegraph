@@ -1,0 +1,487 @@
+{
+  "data_label": "Synthetic Controlled Spoken-Audio Benchmark (30 multi-voice TTS clips with DSP-spliced stumbles & skips)",
+  "clip_count": 30,
+  "pausegraph": {
+    "labels": [
+      "fluent_covered",
+      "fluent_skip",
+      "acoustic_stumble"
+    ],
+    "count": 186,
+    "accuracy": 0.9355,
+    "macro_precision": 0.8522,
+    "macro_recall": 0.879,
+    "macro_f1": 0.8647,
+    "weighted_f1": 0.9362,
+    "confusion_matrix": [
+      [
+        147,
+        4,
+        3
+      ],
+      [
+        2,
+        15,
+        0
+      ],
+      [
+        3,
+        0,
+        12
+      ]
+    ],
+    "per_class": {
+      "fluent_covered": {
+        "precision": 0.9671,
+        "recall": 0.9545,
+        "f1": 0.9608,
+        "support": 154
+      },
+      "fluent_skip": {
+        "precision": 0.7895,
+        "recall": 0.8824,
+        "f1": 0.8333,
+        "support": 17
+      },
+      "acoustic_stumble": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "support": 15
+      }
+    }
+  },
+  "keyword_baseline": {
+    "labels": [
+      "fluent_covered",
+      "fluent_skip",
+      "acoustic_stumble"
+    ],
+    "count": 186,
+    "accuracy": 0.8495,
+    "macro_precision": 0.6154,
+    "macro_recall": 0.4118,
+    "macro_f1": 0.4325,
+    "weighted_f1": 0.7938,
+    "confusion_matrix": [
+      [
+        154,
+        0,
+        0
+      ],
+      [
+        13,
+        4,
+        0
+      ],
+      [
+        15,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "fluent_covered": {
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "support": 154
+      },
+      "fluent_skip": {
+        "precision": 1.0,
+        "recall": 0.2353,
+        "f1": 0.381,
+        "support": 17
+      },
+      "acoustic_stumble": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 15
+      }
+    }
+  },
+  "macro_f1_lift_pp": 43.22,
+  "clip_reports": [
+    {
+      "clip_id": "BM01",
+      "topic_id": "bplus_trees",
+      "category": "fluent",
+      "duration_s": 38.739,
+      "baseline_wpm": 194.3,
+      "readiness": 100.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM02",
+      "topic_id": "bplus_trees",
+      "category": "acoustic_stumble",
+      "duration_s": 36.941,
+      "baseline_wpm": 185.3,
+      "readiness": 80.0,
+      "errors": [
+        {
+          "node": "split_promote",
+          "true": "fluent_covered",
+          "pred": "acoustic_stumble",
+          "reason": "Vocal hesitation detected: self-repair / repetition."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM03",
+      "topic_id": "bplus_trees",
+      "category": "acoustic_stumble",
+      "duration_s": 44.917,
+      "baseline_wpm": 138.6,
+      "readiness": 90.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM04",
+      "topic_id": "bplus_trees",
+      "category": "fluent_skip",
+      "duration_s": 32.958,
+      "baseline_wpm": 152.6,
+      "readiness": 84.3,
+      "errors": [
+        {
+          "node": "balanced_height",
+          "true": "fluent_covered",
+          "pred": "fluent_skip",
+          "reason": "Both concepts mentioned, but causal bridge 'high fanout shrinks depth' was skipped."
+        },
+        {
+          "node": "range_scan",
+          "true": "fluent_skip",
+          "pred": "fluent_covered",
+          "reason": "Explained smoothly at normal baseline pace without mid-clause stalls."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM05",
+      "topic_id": "bplus_trees",
+      "category": "fluent_skip",
+      "duration_s": 24.535,
+      "baseline_wpm": 193.9,
+      "readiness": 84.3,
+      "errors": [
+        {
+          "node": "balanced_height",
+          "true": "fluent_covered",
+          "pred": "fluent_skip",
+          "reason": "Both concepts mentioned, but causal bridge 'high fanout shrinks depth' was skipped."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM06",
+      "topic_id": "bplus_trees",
+      "category": "mixed",
+      "duration_s": 30.162,
+      "baseline_wpm": 172.3,
+      "readiness": 74.3,
+      "errors": [
+        {
+          "node": "leaf_records",
+          "true": "fluent_covered",
+          "pred": "fluent_skip",
+          "reason": "Both concepts mentioned, but causal bridge 'every search lands at leaf' was skipped."
+        },
+        {
+          "node": "range_scan",
+          "true": "fluent_skip",
+          "pred": "fluent_covered",
+          "reason": "Explained smoothly at normal baseline pace without mid-clause stalls."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM07",
+      "topic_id": "tcp_congestion",
+      "category": "fluent",
+      "duration_s": 43.572,
+      "baseline_wpm": 153.6,
+      "readiness": 100.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM08",
+      "topic_id": "tcp_congestion",
+      "category": "acoustic_stumble",
+      "duration_s": 39.72,
+      "baseline_wpm": 128.9,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM09",
+      "topic_id": "tcp_congestion",
+      "category": "acoustic_stumble",
+      "duration_s": 46.085,
+      "baseline_wpm": 112.0,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM10",
+      "topic_id": "tcp_congestion",
+      "category": "fluent_skip",
+      "duration_s": 31.756,
+      "baseline_wpm": 123.6,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM11",
+      "topic_id": "tcp_congestion",
+      "category": "fluent_skip",
+      "duration_s": 29.144,
+      "baseline_wpm": 135.9,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM12",
+      "topic_id": "tcp_congestion",
+      "category": "mixed",
+      "duration_s": 28.272,
+      "baseline_wpm": 112.4,
+      "readiness": 90.8,
+      "errors": [
+        {
+          "node": "ssthresh_ca",
+          "true": "acoustic_stumble",
+          "pred": "fluent_covered",
+          "reason": "Explained smoothly at normal baseline pace without mid-clause stalls."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM13",
+      "topic_id": "backpropagation",
+      "category": "fluent",
+      "duration_s": 34.18,
+      "baseline_wpm": 200.1,
+      "readiness": 100.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM14",
+      "topic_id": "backpropagation",
+      "category": "acoustic_stumble",
+      "duration_s": 34.297,
+      "baseline_wpm": 185.3,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM15",
+      "topic_id": "backpropagation",
+      "category": "acoustic_stumble",
+      "duration_s": 41.158,
+      "baseline_wpm": 148.1,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM16",
+      "topic_id": "backpropagation",
+      "category": "fluent_skip",
+      "duration_s": 27.033,
+      "baseline_wpm": 168.9,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM17",
+      "topic_id": "backpropagation",
+      "category": "fluent_skip",
+      "duration_s": 23.788,
+      "baseline_wpm": 195.9,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM18",
+      "topic_id": "backpropagation",
+      "category": "mixed",
+      "duration_s": 28.238,
+      "baseline_wpm": 173.3,
+      "readiness": 79.2,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM19",
+      "topic_id": "os_deadlocks",
+      "category": "fluent",
+      "duration_s": 30.861,
+      "baseline_wpm": 195.7,
+      "readiness": 100.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM20",
+      "topic_id": "os_deadlocks",
+      "category": "acoustic_stumble",
+      "duration_s": 27.303,
+      "baseline_wpm": 186.8,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM21",
+      "topic_id": "os_deadlocks",
+      "category": "acoustic_stumble",
+      "duration_s": 36.513,
+      "baseline_wpm": 138.1,
+      "readiness": 100.0,
+      "errors": [
+        {
+          "node": "avoid_detect",
+          "true": "acoustic_stumble",
+          "pred": "fluent_covered",
+          "reason": "Explained smoothly at normal baseline pace without mid-clause stalls."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM22",
+      "topic_id": "os_deadlocks",
+      "category": "fluent_skip",
+      "duration_s": 23.495,
+      "baseline_wpm": 158.3,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM23",
+      "topic_id": "os_deadlocks",
+      "category": "fluent_skip",
+      "duration_s": 21.797,
+      "baseline_wpm": 189.2,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM24",
+      "topic_id": "os_deadlocks",
+      "category": "mixed",
+      "duration_s": 23.99,
+      "baseline_wpm": 169.9,
+      "readiness": 79.2,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM25",
+      "topic_id": "jwt_auth",
+      "category": "fluent",
+      "duration_s": 39.603,
+      "baseline_wpm": 177.5,
+      "readiness": 100.0,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM26",
+      "topic_id": "jwt_auth",
+      "category": "acoustic_stumble",
+      "duration_s": 39.18,
+      "baseline_wpm": 155.8,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM27",
+      "topic_id": "jwt_auth",
+      "category": "acoustic_stumble",
+      "duration_s": 48.698,
+      "baseline_wpm": 112.1,
+      "readiness": 88.3,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM28",
+      "topic_id": "jwt_auth",
+      "category": "fluent_skip",
+      "duration_s": 32.195,
+      "baseline_wpm": 136.3,
+      "readiness": 90.8,
+      "errors": [],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM29",
+      "topic_id": "jwt_auth",
+      "category": "fluent_skip",
+      "duration_s": 30.58,
+      "baseline_wpm": 154.3,
+      "readiness": 79.2,
+      "errors": [
+        {
+          "node": "revocation_tradeoff",
+          "true": "fluent_covered",
+          "pred": "acoustic_stumble",
+          "reason": "Vocal hesitation detected: self-repair / repetition."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    },
+    {
+      "clip_id": "BM30",
+      "topic_id": "jwt_auth",
+      "category": "mixed",
+      "duration_s": 31.037,
+      "baseline_wpm": 131.0,
+      "readiness": 70.0,
+      "errors": [
+        {
+          "node": "jwt_parts",
+          "true": "fluent_covered",
+          "pred": "acoustic_stumble",
+          "reason": "Vocal hesitation detected: 1.60s mid-clause pause."
+        },
+        {
+          "node": "base64_not_enc",
+          "true": "acoustic_stumble",
+          "pred": "fluent_covered",
+          "reason": "Explained smoothly at normal baseline pace without mid-clause stalls."
+        },
+        {
+          "node": "stateless_verify",
+          "true": "fluent_covered",
+          "pred": "fluent_skip",
+          "reason": "Both concepts mentioned, but causal bridge 'verify signature & exp locally' was skipped."
+        }
+      ],
+      "model_label": "base.en (cpu)"
+    }
+  ]
+}

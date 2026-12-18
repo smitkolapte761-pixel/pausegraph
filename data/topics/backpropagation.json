@@ -1,0 +1,97 @@
+{
+  "id": "backpropagation",
+  "title": "Neural Network Backpropagation",
+  "domain": "Machine Learning",
+  "difficulty": "Intermediate",
+  "summary_notes": "Training a neural network starts with a forward pass that multiplies inputs by weights, adds biases, applies nonlinear activations, and outputs a prediction. A loss function compares that prediction against the true label to quantify error as a single scalar. Because deep networks nest many functions, updating an early weight requires computing how much that weight contributed to the final loss. Backpropagation applies the chain rule backward layer by layer, propagating local error gradients from the output back to the input while reusing cached intermediate activations from the forward pass. Reusing upstream gradients avoids exponential redundant computation compared to finite differences. Finally, gradient descent updates each parameter in the opposite direction of its gradient scaled by the learning rate, and repeating this across mini-batches drives the loss down. If activations saturate or weights shrink too small across many layers, multiplying repeated small derivatives causes vanishing gradients.",
+  "nodes": [
+    {
+      "id": "forward_pass",
+      "label": "Forward Pass & Cached Activations",
+      "short_desc": "Inputs pass through weights and activations while caching intermediates.",
+      "keywords": ["forward", "activation", "activations", "cache", "cached", "prediction", "layer", "weights", "nonlinear"],
+      "level": 0,
+      "drill_prompt": "Why must the forward pass cache intermediate activations before backprop begins?"
+    },
+    {
+      "id": "loss_scalar",
+      "label": "Loss Function Quantification",
+      "short_desc": "Compares prediction to ground truth to emit a differentiable scalar error.",
+      "keywords": ["loss", "error", "scalar", "label", "target", "compare", "cost", "mse", "cross entropy"],
+      "level": 1,
+      "drill_prompt": "Why does the loss function need to output a differentiable scalar?"
+    },
+    {
+      "id": "chain_rule",
+      "label": "Backward Chain Rule",
+      "short_desc": "Multiplies local derivatives by upstream gradients from output to input.",
+      "keywords": ["chain rule", "derivative", "derivatives", "upstream", "local", "backward", "partial", "product"],
+      "level": 2,
+      "drill_prompt": "Write out in words how the chain rule links an early layer weight to the final loss."
+    },
+    {
+      "id": "gradient_reuse",
+      "label": "Dynamic-Programming Reuse",
+      "short_desc": "Reusing upstream gradients computes all weights in O(1) backward pass cost.",
+      "keywords": ["reuse", "reusing", "redundant", "efficient", "memoize", "dynamic", "once", "finite difference"],
+      "level": 3,
+      "drill_prompt": "Why is backprop massively faster than perturbing every weight one by one?"
+    },
+    {
+      "id": "param_update",
+      "label": "Gradient Descent Update",
+      "short_desc": "Subtracts learning_rate * gradient from every weight and bias.",
+      "keywords": ["update", "updates", "learning rate", "subtract", "opposite", "step", "optimizer", "sgd", "descend"],
+      "level": 4,
+      "drill_prompt": "What happens if the learning rate is far too large or far too small during the update?"
+    },
+    {
+      "id": "vanishing_grad",
+      "label": "Vanishing Gradient Risk",
+      "short_desc": "Multiplying repeated small derivatives across deep layers shrinks early updates to zero.",
+      "keywords": ["vanishing", "shrink", "shrinks", "saturate", "sigmoid", "deep", "zero", "exploding"],
+      "level": 4,
+      "drill_prompt": "Explain why multiplying sigmoid derivatives across 10 layers stalls early-layer learning."
+    }
+  ],
+  "edges": [
+    {
+      "source": "forward_pass",
+      "target": "loss_scalar",
+      "mechanism_label": "score prediction vs target",
+      "mechanism_keywords": ["compare", "loss", "error", "prediction", "target", "label"]
+    },
+    {
+      "source": "loss_scalar",
+      "target": "chain_rule",
+      "mechanism_label": "differentiate backward via chain rule",
+      "mechanism_keywords": ["chain rule", "derivative", "backward", "upstream", "local", "partial"]
+    },
+    {
+      "source": "chain_rule",
+      "target": "gradient_reuse",
+      "mechanism_label": "cache upstream delta per layer",
+      "mechanism_keywords": ["reuse", "upstream", "cached", "avoid", "redundant", "once"]
+    },
+    {
+      "source": "gradient_reuse",
+      "target": "param_update",
+      "mechanism_label": "step opposite gradient * lr",
+      "mechanism_keywords": ["learning rate", "opposite", "subtract", "update", "gradient descent"]
+    },
+    {
+      "source": "chain_rule",
+      "target": "vanishing_grad",
+      "mechanism_label": "repeated products < 1 decay",
+      "mechanism_keywords": ["multiply", "repeated", "small", "shrink", "vanishing", "saturate"]
+    }
+  ],
+  "transfer_quiz": [
+    {"id": "q1", "question": "Why does removing cached activations from the forward pass hurt backprop?", "answer_hint": "Local derivatives depend on layer inputs/outputs and would have to be recomputed."},
+    {"id": "q2", "question": "How does ReLU reduce vanishing gradients compared to sigmoid?", "answer_hint": "Its derivative for positive inputs is 1 rather than <= 0.25."},
+    {"id": "q3", "question": "What does backpropagation itself compute versus what gradient descent does?", "answer_hint": "Backprop computes gradients; gradient descent updates parameters using them."},
+    {"id": "q4", "question": "Why is numerical finite-differencing impractical for a 10M-parameter network?", "answer_hint": "It needs 10M+ forward passes per step instead of 1 forward + 1 backward pass."},
+    {"id": "q5", "question": "If the gradient of a weight is positive, should you increase or decrease the weight to lower loss?", "answer_hint": "Decrease it (step opposite the gradient)."},
+    {"id": "q6", "question": "What happens if an activation function is piecewise constant (zero derivative everywhere)?", "answer_hint": "Chain rule multiplies by zero, halting all weight updates."}
+  ]
+}

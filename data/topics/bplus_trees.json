@@ -1,0 +1,111 @@
+{
+  "id": "bplus_trees",
+  "title": "B+ Tree Database Indexing",
+  "domain": "Databases",
+  "difficulty": "Intermediate",
+  "summary_notes": "Relational databases store millions of rows on disk pages, where random disk seeks are far slower than CPU comparisons. A B+ tree keeps a balanced, high-fanout hierarchy so every lookup descends only three or four disk pages. Internal nodes store only separator keys and child page pointers, which maximizes branching factor and keeps the upper levels cached in RAM. All actual data pointers or row records live strictly in the leaf nodes rather than inside internal nodes. Because leaves sit at the same depth, point lookups stay O(log_B N) with predictable latency. Crucially, every leaf node connects to its right neighbor via a linked list, turning range queries like WHERE price BETWEEN 100 AND 500 into one root-to-leaf descent followed by a sequential leaf scan. When a leaf overflows during insertion, it splits into two half-full leaves and promotes a copy of the split key upward to its parent, preserving height balance.",
+  "nodes": [
+    {
+      "id": "disk_pages",
+      "label": "Disk Page Bottleneck",
+      "short_desc": "Rows live on disk pages where random seeks dominate query latency.",
+      "keywords": ["disk", "page", "pages", "seek", "seeks", "i/o", "io", "slow", "blocks", "storage"],
+      "level": 0,
+      "drill_prompt": "In 20 seconds, explain why minimizing disk page reads matters more than minimizing CPU comparisons."
+    },
+    {
+      "id": "internal_keys",
+      "label": "Internal Separator Nodes",
+      "short_desc": "Internal nodes hold only separator keys and child pointers, boosting fanout.",
+      "keywords": ["internal", "separator", "routing", "pointer", "pointers", "fanout", "branching", "ram", "cache"],
+      "level": 1,
+      "drill_prompt": "Why do internal nodes omit row records? State the exact effect on tree fanout and height."
+    },
+    {
+      "id": "balanced_height",
+      "label": "Balanced Tree Height",
+      "short_desc": "Every leaf sits at the same depth, giving O(log_B N) predictable lookups.",
+      "keywords": ["balanced", "height", "depth", "logarithmic", "log", "predictable", "latency", "three", "four", "hops"],
+      "level": 2,
+      "drill_prompt": "Explain how keeping all leaves at equal depth guarantees predictable point-lookup latency."
+    },
+    {
+      "id": "leaf_records",
+      "label": "Leaf-Only Data Storage",
+      "short_desc": "All row records or record pointers reside exclusively in leaf nodes.",
+      "keywords": ["leaf", "leaves", "record", "records", "actual", "data", "payload", "only", "exclusively", "bottom"],
+      "level": 3,
+      "drill_prompt": "What distinguishes a B+ tree from a standard B-tree regarding where actual row data lives?"
+    },
+    {
+      "id": "linked_leaves",
+      "label": "Linked-List Leaf Chain",
+      "short_desc": "Adjacent leaves link sequentially so range scans avoid re-traversing the tree.",
+      "keywords": ["linked", "neighbor", "next", "sequential", "chain", "sibling", "sibling pointer", "right"],
+      "level": 4,
+      "drill_prompt": "Describe how adjacent leaf nodes connect and why that eliminates backtracking during scans."
+    },
+    {
+      "id": "range_scan",
+      "label": "Fast Range Queries",
+      "short_desc": "One descent finds the start key; a sequential leaf scan emits the full range.",
+      "keywords": ["range", "between", "scan", "order by", "start", "sequential scan", "queries", "query"],
+      "level": 5,
+      "drill_prompt": "Trace WHERE price BETWEEN 100 AND 500 from root to result in two sentences."
+    },
+    {
+      "id": "split_promote",
+      "label": "Leaf Split & Key Promotion",
+      "short_desc": "Overflow splits a leaf in half and copies the split key up to preserve balance.",
+      "keywords": ["split", "overflow", "insert", "insertion", "promote", "promotes", "copy", "upward", "half"],
+      "level": 5,
+      "drill_prompt": "What happens step by step when you insert a key into an already full leaf node?"
+    }
+  ],
+  "edges": [
+    {
+      "source": "disk_pages",
+      "target": "internal_keys",
+      "mechanism_label": "pack more keys per page",
+      "mechanism_keywords": ["separator", "pointer", "fanout", "branching", "fit", "more keys", "without data"]
+    },
+    {
+      "source": "internal_keys",
+      "target": "balanced_height",
+      "mechanism_label": "high fanout shrinks depth",
+      "mechanism_keywords": ["fanout", "branching", "shallow", "depth", "height", "levels", "log"]
+    },
+    {
+      "source": "balanced_height",
+      "target": "leaf_records",
+      "mechanism_label": "every search lands at leaf",
+      "mechanism_keywords": ["leaf", "leaves", "bottom", "same depth", "every", "lookup", "uniform"]
+    },
+    {
+      "source": "leaf_records",
+      "target": "linked_leaves",
+      "mechanism_label": "connect sorted leaves",
+      "mechanism_keywords": ["linked", "neighbor", "next", "pointer", "sorted", "sequential", "sibling"]
+    },
+    {
+      "source": "linked_leaves",
+      "target": "range_scan",
+      "mechanism_label": "walk leaf chain sequentially",
+      "mechanism_keywords": ["scan", "walk", "sequential", "between", "without", "re-traverse", "backtracking", "follow"]
+    },
+    {
+      "source": "leaf_records",
+      "target": "split_promote",
+      "mechanism_label": "copy middle key upward",
+      "mechanism_keywords": ["split", "copy", "promote", "parent", "overflow", "half", "upward"]
+    }
+  ],
+  "transfer_quiz": [
+    {"id": "q1", "question": "Why does removing row payloads from internal nodes speed up lookups?", "answer_hint": "Increases fanout per page so tree height stays smaller (fewer disk reads)."},
+    {"id": "q2", "question": "What happens if a B+ tree loses its sibling pointers between leaves during BETWEEN queries?", "answer_hint": "It must repeatedly backtrack up to internal nodes for each next block."},
+    {"id": "q3", "question": "Why must a split leaf promote a COPY of the split key rather than move it out of the leaf?", "answer_hint": "All records/keys must stay accessible at the leaf level for uniform lookups and scans."},
+    {"id": "q4", "question": "If fanout is 500 and you index 100M rows, roughly how many levels deep is the tree?", "answer_hint": "3 to 4 levels (500^3 = 125M)."},
+    {"id": "q5", "question": "Why do point lookups have predictable worst-case latency compared to unbalanced BSTs?", "answer_hint": "Every leaf is at identical depth, guaranteeing O(log_B N) reads."},
+    {"id": "q6", "question": "When is a hash index worse than a B+ tree?", "answer_hint": "Range queries (BETWEEN, <, >, ORDER BY) because hashes destroy sort order."}
+  ]
+}

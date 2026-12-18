@@ -1,0 +1,97 @@
+{
+  "id": "tcp_congestion",
+  "title": "TCP Congestion Control",
+  "domain": "Computer Networks",
+  "difficulty": "Intermediate",
+  "summary_notes": "TCP senders share bottleneck links without centralized coordination, so sending too fast floods router queues and causes packet drops. To prevent collapse, the sender maintains a congestion window (CWND) capping unacknowledged bytes in flight, while the receiver advertises RWND; actual sending rate is bounded by min(CWND, RWND). In Slow Start, CWND begins small and doubles every round-trip time (RTT) via ACK-clocked exponential growth to quickly probe available capacity. Once CWND reaches the slow-start threshold (ssthresh), TCP switches into Congestion Avoidance, growing CWND linearly by roughly one MSS per RTT (Additive Increase). When packet loss appears via three duplicate ACKs, Fast Recovery sets ssthresh to half of CWND and halves CWND (Multiplicative Decrease) rather than collapsing to one MSS. If a full retransmission timeout (RTO) expires instead, severe congestion is assumed, so ssthresh becomes half of CWND and CWND resets to one MSS to restart Slow Start.",
+  "nodes": [
+    {
+      "id": "router_queue",
+      "label": "Bottleneck Queue Overflow",
+      "short_desc": "Sending faster than link capacity fills router buffers and drops packets.",
+      "keywords": ["bottleneck", "queue", "queues", "buffer", "buffers", "overflow", "drop", "drops", "collapse", "flood"],
+      "level": 0,
+      "drill_prompt": "Explain in 20 seconds why uncoordinated senders cause congestion collapse."
+    },
+    {
+      "id": "cwnd_rwnd",
+      "label": "CWND vs RWND Limit",
+      "short_desc": "In-flight bytes are capped by min(CWND, RWND) combining network and receiver limits.",
+      "keywords": ["cwnd", "rwnd", "window", "min", "unacknowledged", "in flight", "receiver", "advertised"],
+      "level": 1,
+      "drill_prompt": "Contrast CWND and RWND and state which formula decides how much data can be sent."
+    },
+    {
+      "id": "slow_start",
+      "label": "Slow Start (Exponential)",
+      "short_desc": "CWND starts small and doubles every RTT to rapidly probe bandwidth.",
+      "keywords": ["slow start", "double", "doubles", "doubling", "exponential", "rtt", "probe", "ack"],
+      "level": 2,
+      "drill_prompt": "Why is it called Slow Start even though CWND grows exponentially?"
+    },
+    {
+      "id": "ssthresh_ca",
+      "label": "Congestion Avoidance (Linear)",
+      "short_desc": "After crossing ssthresh, CWND grows linearly by ~1 MSS per RTT.",
+      "keywords": ["ssthresh", "threshold", "avoidance", "linear", "additive", "mss", "one mss", "gradually"],
+      "level": 3,
+      "drill_prompt": "What exact trigger moves TCP from Slow Start into Congestion Avoidance and how does growth change?"
+    },
+    {
+      "id": "fast_recovery",
+      "label": "3 Dup ACKs → Fast Recovery",
+      "short_desc": "Mild loss cuts CWND and ssthresh in half (Multiplicative Decrease) without resetting to 1.",
+      "keywords": ["duplicate", "dup", "three", "fast recovery", "fast retransmit", "half", "halves", "multiplicative", "mild"],
+      "level": 4,
+      "drill_prompt": "Why do 3 duplicate ACKs signal milder congestion than a timeout?"
+    },
+    {
+      "id": "rto_reset",
+      "label": "RTO Timeout → Reset to 1 MSS",
+      "short_desc": "Timeout implies severe loss: ssthresh = CWND/2, CWND resets to 1 MSS, Slow Start restarts.",
+      "keywords": ["timeout", "rto", "retransmission", "reset", "resets", "one", "severe", "restart"],
+      "level": 4,
+      "drill_prompt": "Compare what happens to CWND and ssthresh on a timeout versus 3 duplicate ACKs."
+    }
+  ],
+  "edges": [
+    {
+      "source": "router_queue",
+      "target": "cwnd_rwnd",
+      "mechanism_label": "cap bytes in flight",
+      "mechanism_keywords": ["cwnd", "rwnd", "min", "cap", "limit", "in flight", "window"]
+    },
+    {
+      "source": "cwnd_rwnd",
+      "target": "slow_start",
+      "mechanism_label": "ACK-clocked doubling",
+      "mechanism_keywords": ["double", "doubles", "exponential", "rtt", "ack", "probe"]
+    },
+    {
+      "source": "slow_start",
+      "target": "ssthresh_ca",
+      "mechanism_label": "cross ssthresh → additive",
+      "mechanism_keywords": ["ssthresh", "threshold", "linear", "additive", "mss", "switch"]
+    },
+    {
+      "source": "ssthresh_ca",
+      "target": "fast_recovery",
+      "mechanism_label": "halve CWND on 3 dup ACKs",
+      "mechanism_keywords": ["duplicate", "three", "half", "halves", "multiplicative", "ssthresh"]
+    },
+    {
+      "source": "ssthresh_ca",
+      "target": "rto_reset",
+      "mechanism_label": "reset to 1 MSS on timeout",
+      "mechanism_keywords": ["timeout", "rto", "reset", "one", "severe", "slow start"]
+    }
+  ],
+  "transfer_quiz": [
+    {"id": "q1", "question": "If CWND is 64 KB and RWND is 16 KB, how much unacknowledged data may be in flight?", "answer_hint": "16 KB (min of CWND and RWND)."},
+    {"id": "q2", "question": "Why does 3 duplicate ACKs only halve CWND instead of resetting to 1 MSS?", "answer_hint": "Dup ACKs prove subsequent packets are still arriving, so the pipe is not completely stalled."},
+    {"id": "q3", "question": "What happens to throughput if TCP skipped ssthresh and stayed in Slow Start forever?", "answer_hint": "Constant violent overshoot, queue overflow, packet loss, and oscillation."},
+    {"id": "q4", "question": "If CWND = 32 MSS and a timeout occurs, what are the new ssthresh and CWND?", "answer_hint": "ssthresh = 16 MSS, CWND = 1 MSS (restarting Slow Start)."},
+    {"id": "q5", "question": "Why is AIMD (Additive Increase, Multiplicative Decrease) fair among competing flows?", "answer_hint": "Larger flows lose more absolute bandwidth on multiplicative decrease while all gain equally linearly."},
+    {"id": "q6", "question": "Why does high RTT slow down CWND ramp-up even with plenty of bandwidth?", "answer_hint": "CWND updates are ACK-clocked once per RTT."}
+  ]
+}
