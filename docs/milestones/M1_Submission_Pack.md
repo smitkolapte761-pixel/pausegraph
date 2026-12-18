@@ -9,7 +9,7 @@
 I built the working end-to-end MVP of **PauseGraph** (`FastAPI` + `SQLite` backend on Python `3.11` with a `React/Vite/TypeScript` UI served from `http://127.0.0.1:8000`). Users pick a curated CS/AI topic (or upload custom notes/PDFs), record live audio with the browser `MediaRecorder` mic widget (with live audio level meter or `.wav`/`.mp3`/`.webm` upload fallback), transcribe locally via `faster-whisper` (`base.en`, `word_timestamps=True`, `vad_filter=False`, jargon `initial_prompt` biasing, automatic CUDA→CPU `int8` fallback), extract a trimmed speaker baseline WPM and RMS silence profile, and check off concepts against the topic's causal node checklist.
 
 ### 2. The work itself (link / screenshots)
-- Repo root: `C:\Users\SMIT\.gemini\antigravity\scratch\pausegraph` (run locally via `.\start.ps1`)
+- Public repo: `https://github.com/smitkolapte761-pixel/pausegraph` (run locally via `.\start.ps1`)
 - Key modules: `backend/app/engine/audio_io.py`, `backend/app/engine/transcriber.py`, `backend/app/engine/dsp.py`, `frontend/src/components/MicRecorder.tsx`
 - Evidence screenshots: `docs/screenshots/01_studio_topic_ready.png`, `docs/screenshots/07_opencode_modal.png`
 - Verified automated tests: `17/17` passing (`pytest backend/tests -v`), including HTTP `206` Byte-Range audio streaming and short/noisy audio handling.

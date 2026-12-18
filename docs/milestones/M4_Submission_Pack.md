@@ -10,7 +10,7 @@ I completed **PauseGraph v1.0** (`http://127.0.0.1:8000`, launched via `.\start.
 - **Exports & Release Package:** Markdown/JSON/Print-PDF readiness reports, `README.md`, automated `pytest` suite (`17/17` passing), `docs/screenshots/` captures, `benchmark_f1_chart.png`, `crossover_lift_chart.png`, and a real narrated `1280×720` H.264/AAC `.mp4` demo video of the live app (`data/results/pausegraph_demo_2min.mp4`, `173.4s`, `4.92 MB`) including actual playback of a caught `3-second` stumble clip.
 
 ### 2. The work itself (link / screenshots / video)
-- Project repo: `C:\Users\SMIT\.gemini\antigravity\scratch\pausegraph` *(ready to push to a public GitHub repo)*
+- Public repo: `https://github.com/smitkolapte761-pixel/pausegraph`
 - Demo video: `data/results/pausegraph_demo_2min.mp4` (`1280×720`, `H.264/AAC`, `4.92 MB`, embedded inside **Export & Demo** tab!)
 - Full UI screenshots: `docs/screenshots/01_studio_topic_ready.png` through `07_opencode_modal.png`
 - Final Benchmark (synthetic 30 clips): **Macro-F1 `0.8647`**, Accuracy **`93.55%`**, **`+43.22 pp`** over keyword-only baseline (`0.4325`)
