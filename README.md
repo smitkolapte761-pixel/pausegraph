@@ -2,6 +2,23 @@
 
 **Vocal-Hesitation and Causal-Skip X-Ray for Live Explanations**
 
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18%20%2B%20TypeScript-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Tests](https://img.shields.io/badge/pytest-17%2F17%20Passing-10b981?style=flat-square)](#running-tests)
+[![Demo](https://img.shields.io/badge/Demo%20Video-2%20min%20MP4-0ea5e9?style=flat-square)](data/results/pausegraph_demo_2min.mp4)
+
+<div align="center">
+  <img src="docs/screenshots/pausegraph_demo.gif" alt="PauseGraph v1.0 Live App Walkthrough" width="880" />
+</div>
+
+### Key UI Previews
+| Causal DAG X-Ray & 3s Voice Mirror | Benchmark Lab (`0.8647` Macro-F1) | Attempt 1 vs. Attempt 2 Diff |
+|---|---|---|
+| ![X-Ray View](docs/screenshots/02_studio_xray_red_amber.png) | ![Benchmark Lab](docs/screenshots/04_benchmark_lab.png) | ![Diff View](docs/screenshots/03_studio_diff_view.png) |
+
+---
+
 PauseGraph aligns millisecond vocal hesitation physics (speaker-normalized mid-clause pause spikes, rolling WPM collapse, fillers, and self-repairs) directly onto a causal concept dependency DAG built from your study notes.
 
 Unlike global speech coaches (which only count `"um"` and average WPM) or text-only AI tutors (which ignore how your voice hesitated), PauseGraph exposes **two invisible comprehension failure modes side-by-side**:
